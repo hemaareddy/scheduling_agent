@@ -1,0 +1,50 @@
+# Filled from DOM inspection / executed actions only (Stage 1, provider "currently loaded", Dec 2026).
+# status: verified = exercised in the live UI; seen = present in DOM, not yet exercised; null = unknown.
+scheduler_ready:      {selector: "#calendar", frame: null, status: seen, evidence: "01_start-state-masked", notes: "FullCalendar 1.x agenda; page is index.jsp#/.../scheduling/resourceSchedule.jsp, NO iframe for the grid"}
+refresh_button:       {selector: "button#refreshSchedule", frame: null, status: verified, evidence: "probe 3 clicks", notes: "title='Refresh Scheduler'; POST scheduling/getEncountersJson.jsp, 0.5-1.2s"}
+loading_indicator:    {selector: "#dvLoading", frame: null, status: verified, evidence: "MutationObserver on refresh/date change", notes: "div appears during load; also div.fc-cell-overlay flashes on date change"}
+date_next:            {selector: "span#next", frame: null, status: verified, evidence: "5 clicks", notes: "id duplicated: hidden <button id=next> exists, so tag-qualify. Two getEncountersJson POSTs, 0.7-1.25s"}
+date_prev:            {selector: "span#prev", frame: null, status: verified, evidence: "5 clicks", notes: "same duplicate-id caveat"}
+date_label:           {selector: null, frame: null, status: seen, evidence: "text 'December 14,2026' in header row", notes: "no id; found by text pattern. Need stable selector"}
+provider_input:       {selector: "#myprovider-lookupIpt1", frame: null, status: seen, evidence: "DOM", notes: "name=provider_name, placeholder 'Last Name, First Name', title=provider name. Type-ahead NOT yet exercised"}
+provider_list_button: {selector: "#listAllMyProvider_resourceScheduleMyProviderClass #myprovider-lookupBtn1", frame: null, status: seen, evidence: "DOM", notes: "id duplicated (a 2nd under ...MyResourceClass) - scope by parent"}
+facility_select:      {selector: "div.facilityDiv button.ms-choice", frame: null, status: seen, evidence: "screenshot 'All selected'", notes: "jQuery multiple-select widget (ms-parent). NOT label#dropdownMenu1 (hidden legacy; toggling it shows nothing). Not yet exercised"}
+slot_duration_select: {selector: "select#slotDuration", frame: null, status: verified, evidence: "15->30->15", notes: "options 5/10/15/20/30/60, default 15. Display only: no network request, grid td count 98<->50"}
+view_select:          {selector: "select#resourceScheduleSel4", frame: null, status: seen, evidence: "DOM", notes: "1/5/7 Days; reported not visible; not exercised"}
+slot_cells:           {selector: "td.resourceSchedule", frame: null, status: seen, evidence: "DOM", notes: "no attributes; time comes from row position vs th.axisTime (class = HHMMSS). Bookability of empty cells NOT established"}
+time_axis:            {selector: "th.axisTime", frame: null, status: verified, evidence: "DOM", notes: "class token HHMMSS e.g. 081500; attr customcls; two axes (left/right)"}
+event_booked:         {selector: ".fc-event.encounter", frame: null, status: verified, evidence: "Dec 15/16 (structure only)", notes: "vertical event; height ~ duration. Status colour via div.statusBar.statusbar-encounter (grey/red seen) - meaning of colours unknown"}
+event_blocked:        {selector: ".fc-event.blocked", frame: null, status: seen, evidence: "Dec 14", notes: "with .statusBar.statusbar-block (blue). Dec 14 also shows grey 12-1pm region - source element not identified"}
+new_appointment_btn:  {selector: "button#resourceScheduleBtn2", frame: null, status: seen, evidence: "DOM", notes: "title='Single Appointment'; Stage 2 - NOT clicked"}
+patient_search_input: {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+patient_result_rows:  {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+visit_type_select:    {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+visit_reason_input:   {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+insurance_panel:      {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+duration_field:       {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+office_location:      {selector: null, frame: null, status: null, evidence: null, notes: "Stage 2"}
+save_button:          {selector: null, frame: null, status: null, evidence: null, notes: "Stage 3+; writes disabled"}
+# --- Phase 2 additions (verified live) ---
+provider_option:      {selector: "#resourceScheduleMyProviderClass li.ng-scope", frame: null, status: verified, evidence: "type 'Barrera' -> 1 option; click reloads resourceSchedule.jsp 3.7s", notes: "text = name + office address; typing fires fetch-providers"}
+facility_dropdown:    {selector: "div.facilityDiv .ms-drop", frame: null, status: verified, evidence: "open/close, restore", notes: "checkbox value = eCW facility id (0=All row, 2..18). List scrolls (250px of 493): click inputs by value, not labels. Filter takes effect on refresh"}
+facility_select_all:  {selector: "div.facilityDiv .ms-drop li.ms-select-all label", frame: null, status: verified, evidence: "restore to 'All selected'", notes: ""}
+minical_day:          {selector: "td.fc-day[data-date='YYYY-MM-DD']", frame: null, status: verified, evidence: "12-14..12-27, 2027-01-04", notes: "direct date selection, 0.5-1.4s"}
+loaders:              {selector: "#dvLoading, #dvApptLoader, #extraction-loader-resource-schedule", frame: null, status: verified, evidence: "provider switch + date change", notes: "all three must be hidden"}
+event_data:           {selector: "jQuery('#calendar').fullCalendar('clientEvents')", frame: null, status: verified, evidence: "12-14..12-21", notes: "start/end moment objects (exact times); WHITELIST ONLY - objects also hold patient name/DOB/phone/email/reason"}
+work_hours_data:      {selector: "angular.element('#calendar').scope().workHours", frame: null, status: verified, evidence: "12-14..12-27", notes: "entries with resourceId+facilityId+free=true = cyan layer; entries without ids are grey background layers"}
+
+# ---- Step 1-2 (appointment form), verified live 2026-12-15 ----
+slot_open_form:        {selector: "mouse.dblclick at th.axisTime[class^=HHMM00] row y, td.fc-col0 x", frame: null, status: verified, evidence: "single click only highlights row; dblclick loads newAppointment.jsp", notes: "no appointment write request; end time defaults to start+slot size (11:00->11:15 at 15-min grid)"}
+appt_form:             {selector: "#newApptModal", frame: null, status: verified, evidence: "DOM", notes: "ids: ptLookup, single-facility-lookupIpt1_*, idPos, Appt_startDate, time-lookup_*_Ipt1 (Start/End by placeholder), provider, resource-lookupIpt1, apptVisitTypeId, visit-status-lookupIpt1, reason-lookupIpt1"}
+appt_cancel:           {selector: "#newAppointmentBtn50", frame: null, status: verified, evidence: "ng-click closeApptScreen()", notes: "not yet clicked"}
+appt_ok:               {selector: "#newAppointmentBtn51", frame: null, status: seen, evidence: "ng-click createAppointment(1)", notes: "WRITE. never clicked. only via workflow.save_appointment guard"}
+patient_search_by:     {selector: "#searchPtBtn -> #patient-lookupUl2 li", frame: null, status: verified, evidence: "Name,SSN,DOB,Account No,Phone No,Subscriber No,Guarantor Name,Guarantor Id,Home/Work/Cell Phone,Previous Name,Medical Record No", notes: "DOB field auto-inserts slashes: type digits only (MMDDYYYY)"}
+patient_results:       {selector: "#patient-lookupUl1 li.ng-scope:has(.def_det)", frame: null, status: verified, evidence: "5 rows for test DOB", notes: "select via div[ng-click='selectPatient(patient, $event)']; Hub/Info buttons are separate; status filter #patient-lookupSel16 (Active default/All/Inactive/Deceased); .def_det has class 'active' for active"}
+alerts_modal:          {selector: "#billingalert", frame: null, status: seen, evidence: "appeared after patient select", notes: "OK=#billingAlertBtn5 saveChanges() (WRITE-like, never click); Cancel=#billingAlertBtn6 closeModal(). Left open pending user decision"}
+visit_type_list:       {selector: "#visit-type-lookupBtn2 -> #visit-type-lookupUl1 li a (ng-mousedown setVisitType)", frame: null, status: verified, evidence: "55 options for provider 16835; 'Sick (Sick)' only match for 'sick'", notes: "record: Name Sick, CodeId 373, Minutes 15, DoctorId 16835. Types are per provider; Minutes (10-40) set the end time on selection"}
+end_time_input:        {selector: "input[id^=time-lookup_][placeholder='End Time']", frame: null, status: verified, evidence: "typed '11:20 am' accepted, no warning", notes: "dropdown lists 15-min steps only"}
+reason_input:          {selector: "#reason-lookupIpt1:visible", frame: null, status: verified, evidence: "typed text kept, no suggestion list", notes: "id duplicated (one hidden)"}
+form_cancel_confirm:   {selector: ".bootbox.modal (buttons data-bb-handler cancel='No', confirm='Yes')", frame: null, status: seen, evidence: "after #newAppointmentBtn50", notes: "text: 'Do you want to save the changes you made to appointment?'. YES = SAVE. Left unanswered pending user decision"}
+logout:                {selector: "div.LMContainer (avatar) -> a#jellybean-panelLink10", frame: null, status: verified, evidence: "run_dry_run end: title became 'Web EMR Login Page'", notes: "refuse if any modal open"}
+login_fields:          {selector: "#doctorID + #nextStep, then #passwordField (type=password) + Enter", frame: null, status: verified, evidence: "tools/auto_login.py", notes: "no MFA prompt observed; creds from .env, never logged"}
+copay_checkbox:        {selector: "#newAppointmentIpt13 (ng-model coPayCb, ng-change changeCoPay())", frame: null, status: verified, evidence: "auto-ticked by visit type with ReqCopay=0", notes: "text #newAppointmentIpt14 = 0.00"}

@@ -1,0 +1,12 @@
+{
+  "_note": "eCW <-> MyPracticePTO identifiers are NOT shared; each entry is verified and approved by the user before being added. Provider/facility names only - no patient data.",
+  "entries": [
+    {
+      "ecw_provider_id": "29331", "ecw_provider_name": "BARRERA,RODOLFO CANTU",
+      "pto_provider_id": 15, "pto_provider_name": "Dr. BARRERA RODOLFO CANTU",
+      "facilities": [{"ecw_facility_id": "11", "ecw_facility_name": "PCOA:Pediatric Care of Austin", "pto_location_id": 4, "pto_location_name": "Pediatric Care of Austin"}],
+      "status": "APPROVED", "approved_by": "user", "approved_on": "2026-12-16",
+      "basis": "name match in both systems; eCW provider search returned one match; PTO provider/location names agree. Hours comparison 2026-12-16 consistent (eCW hours within PTO hours)."
+    }
+  ]
+}

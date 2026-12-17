@@ -1,0 +1,21 @@
+# Secrets / session data - never commit
+.env
+.env.*
+.auth/
+browser_profile/
+storage_state*.json
+*.har
+*.zip
+traces/
+# Recordings & screenshots may contain PHI until reviewed and scrubbed
+recordings/raw/
+docs/screenshots/
+logs/
+__pycache__/
+*.pyc
+
+# Test-patient identifiers (even if synthetic) stay out of git
+test_data/*.json
+test_data/pto/
+data/
+exports/
